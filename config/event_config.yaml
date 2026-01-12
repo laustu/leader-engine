@@ -1,0 +1,38 @@
+# 事件智能感知模块配置
+
+sentiment_analysis:
+  model_type: "bert"  # bert 或 dictionary
+  min_confidence: 0.6
+  batch_size: 32
+
+event_detection:
+  min_event_length: 10
+  max_event_length: 500
+  event_types:
+    - earnings_announcement
+    - policy_announcement
+    - merger_acquisition
+    - regulatory_action
+    - product_news
+    - financing_event
+
+impact_assessment:
+  decay_factor: 0.9
+  history_window: 30
+  min_impact_threshold: 0.3
+  
+# 数据源配置
+data_sources:
+  news_api:
+    enabled: true
+    update_interval: 300  # 5分钟
+    sources:
+      - "新浪财经"
+      - "东方财富"
+      - "财联社"
+  
+  social_media:
+    enabled: false
+    platforms:
+      - "雪球"
+      - "微博"

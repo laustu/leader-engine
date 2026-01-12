@@ -1,0 +1,121 @@
+# 回测配置
+backtesting:
+  initial_capital: 1000000
+  commission_rate: 0.0003  # 0.03%
+  slippage_rate: 0.0001    # 0.01%
+  max_positions: 10
+  position_size: 0.1       # 10% per position
+  
+  # 风险控制
+  stop_loss_pct: 0.08      # 8%
+  take_profit_pct: 0.15    # 15%
+  max_daily_loss: 0.03     # 3%
+  max_total_loss: 0.20     # 20%
+  
+  # 滚动回测
+  walk_forward:
+    window_size: 252       # 1年
+    step_size: 63          # 1季度
+
+# 性能分析配置
+performance_analysis:
+  # 收益率分析
+  returns_analysis:
+    risk_free_rate: 0.02
+    confidence_levels: [0.95, 0.99]
+    
+  # 交易分析
+  trade_analysis:
+    win_rate_threshold: 0.5
+    profit_factor_threshold: 1.5
+    max_consecutive_losses_threshold: 5
+    
+  # 图表配置
+  plots:
+    figsize: [12, 8]
+    dpi: 100
+    style: 'seaborn-darkgrid'
+
+# 预测评估配置
+prediction_evaluation:
+  classification:
+    metrics: ['accuracy', 'precision', 'recall', 'f1_score', 'auc']
+    average_method: 'weighted'
+    
+  regression:
+    metrics: ['mae', 'mse', 'rmse', 'r2', 'mape']
+    direction_accuracy_threshold: 0.6
+    
+  probability_calibration:
+    n_bins: 10
+    calibration_error_threshold: 0.05
+    
+  ranking:
+    top_k_values: [1, 3, 5, 10]
+    ranking_metrics: ['top_k_accuracy', 'spearman_correlation', 'ndcg']
+    
+  time_series:
+    forecast_horizons: [1, 5, 20]
+    mase_seasonality: 1
+
+# 错误分析配置
+error_analysis:
+  # 错误分类阈值
+  error_severity:
+    small_error_percentile: 25
+    large_error_percentile: 75
+    severe_error_threshold: 0.1  # 10%
+    
+  # 模式检测
+  pattern_detection:
+    systematic_bias_alpha: 0.05
+    heteroscedasticity_alpha: 0.05
+    autocorrelation_lags: 10
+    
+  # 根本原因分析
+  root_cause_analysis:
+    feature_correlation_threshold: 0.3
+    feature_importance_threshold: 0.01
+    
+  # 聚类分析
+  clustering:
+    method: 'dbscan'
+    eps: 0.5
+    min_samples: 5
+
+# 归因分析配置
+attribution_analysis:
+  # 绩效归因
+  performance_attribution:
+    factor_model: 'linear'
+    factor_selection: 'all'  # 'all', 'top_n', 'custom'
+    top_n_factors: 10
+    
+  # 预测归因
+  prediction_attribution:
+    method: 'shap'  # 'shap', 'permutation', 'feature_importance'
+    shap:
+      n_samples: 100
+      check_additivity: true
+    permutation:
+      n_repeats: 10
+      scoring: 'auto'
+    
+  # 风险归因
+  risk_attribution:
+    confidence_level: 0.95
+    stress_test_scenarios: ['2std_shock', 'historical_worst']
+    risk_decomposition_method: 'factor'
+
+# 报告生成配置
+report_generation:
+  format: 'html'  # 'html', 'pdf', 'markdown'
+  include_charts: true
+  chart_format: 'png'  # 'png', 'svg', 'pdf'
+  save_path: 'results/reports/'
+  
+  # 邮件通知
+  email_notification:
+    enabled: false
+    recipients: []
+    subject_template: '量化策略评估报告 - {date}'

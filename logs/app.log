@@ -1,0 +1,66 @@
+2026-01-11 21:57:05 | WARNING  | src.data.sources.tushare_api:__init__:18 - Tushare token not provided. Using mock data mode.
+2026-01-11 21:57:05 | INFO     | src.pipeline.daily_pipeline:run:23 - Starting daily pipeline for 20260111
+2026-01-11 21:57:05 | INFO     | src.data.data_fetcher:fetch_stock_daily:19 - Fetching daily data for 000001.SZ from 20250111 to 20260111
+2026-01-11 21:57:05 | INFO     | src.data.sources.tushare_api:_generate_mock_daily_data:48 - Generating mock data for 000001.SZ
+2026-01-11 21:57:05 | INFO     | src.data.data_fetcher:fetch_stock_daily:19 - Fetching daily data for 600000.SH from 20250111 to 20260111
+2026-01-11 21:57:05 | INFO     | src.data.sources.tushare_api:_generate_mock_daily_data:48 - Generating mock data for 600000.SH
+2026-01-11 21:57:05 | INFO     | src.data.data_fetcher:fetch_stock_daily:19 - Fetching daily data for 000002.SZ from 20250111 to 20260111
+2026-01-11 21:57:05 | INFO     | src.data.sources.tushare_api:_generate_mock_daily_data:48 - Generating mock data for 000002.SZ
+2026-01-11 21:57:05 | INFO     | src.pipeline.daily_pipeline:run:40 - Screening for market leaders...
+2026-01-11 21:57:05 | INFO     | src.pipeline.daily_pipeline:run:46 - Top leaders:
+     ts_code     score  last_close
+0  000001.SZ  0.850000   18.347806
+1  600000.SH  0.826193   18.877382
+2  000002.SZ  0.450000   15.146924
+2026-01-11 21:57:05 | ERROR    | __main__:main:33 - Execution failed: input.size(-1) must be equal to input_size. Expected 64, got 5
+2026-01-11 22:05:59 | WARNING  | src.data.sources.tushare_api:__init__:18 - Tushare token not provided. Using mock data mode.
+2026-01-11 22:05:59 | INFO     | src.pipeline.daily_pipeline:run:24 - Starting daily pipeline for 20260111
+2026-01-11 22:05:59 | INFO     | src.data.data_fetcher:fetch_stock_daily:19 - Fetching daily data for 000001.SZ from 20250111 to 20260111
+2026-01-11 22:05:59 | INFO     | src.data.sources.tushare_api:_generate_mock_daily_data:104 - Generating mock data for 000001.SZ
+2026-01-11 22:05:59 | INFO     | src.data.data_fetcher:fetch_stock_daily:19 - Fetching daily data for 600000.SH from 20250111 to 20260111
+2026-01-11 22:05:59 | INFO     | src.data.sources.tushare_api:_generate_mock_daily_data:104 - Generating mock data for 600000.SH
+2026-01-11 22:05:59 | INFO     | src.data.data_fetcher:fetch_stock_daily:19 - Fetching daily data for 000002.SZ from 20250111 to 20260111
+2026-01-11 22:05:59 | INFO     | src.data.sources.tushare_api:_generate_mock_daily_data:104 - Generating mock data for 000002.SZ
+2026-01-11 22:05:59 | INFO     | src.pipeline.daily_pipeline:run:45 - Screening for market leaders...
+2026-01-11 22:05:59 | INFO     | src.pipeline.daily_pipeline:run:51 - Top leaders:
+     ts_code     score  last_close
+1  600000.SH  0.762313   16.592034
+0  000001.SZ  0.150000   14.155921
+2  000002.SZ  0.150000   13.845172
+2026-01-11 22:05:59 | INFO     | src.pipeline.daily_pipeline:run:81 - Prediction for 600000.SH: Next Close Price ~= 10.14
+2026-01-11 22:05:59 | INFO     | src.pipeline.daily_pipeline:run:81 - Prediction for 000001.SZ: Next Close Price ~= 10.21
+2026-01-11 22:05:59 | INFO     | src.pipeline.daily_pipeline:run:81 - Prediction for 000002.SZ: Next Close Price ~= 10.19
+2026-01-11 22:05:59 | INFO     | src.pipeline.daily_pipeline:run:85 - Daily pipeline completed.
+2026-01-11 22:25:46 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.
+2026-01-11 22:25:46 | INFO     | src.leader_screening.ml_screener:train:57 - Preparing training data...
+2026-01-11 22:25:46 | INFO     | src.leader_screening.ml_screener:train:96 - Training XGBoost model on 102 samples with 39 features...
+2026-01-11 22:25:47 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.
+2026-01-11 22:25:47 | WARNING  | src.leader_screening.multi_factor_screener:screen:88 - No stocks passed the screening.
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:train:58 - Preparing training data...
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:train:97 - Training XGBoost model on 92 samples with 39 features...
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:train:98 - Label distribution: {0: 92}
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:train:105 - Model saved to tests/temp_model.pkl
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:165 - Top 10 Important Features:
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 1. rsi_14_lag_3: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 2. rsi_14_lag_2: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 3. rsi_14_lag_1: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 4. vol_ratio_lag_3: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 5. vol_ratio_lag_2: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 6. vol_ratio_lag_1: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 7. roc_1_lag_3: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 8. roc_1_lag_2: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 9. roc_1_lag_1: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_log_feature_importance:167 - 10. position_250: 0.0000
+2026-01-11 22:26:12 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.
+2026-01-11 22:26:12 | WARNING  | src.leader_screening.multi_factor_screener:screen:88 - No stocks passed the screening.
+2026-01-11 22:37:40 | INFO     | src.event_awareness.event_detector:detect_market_events:25 - Detecting market events from 2024-01-01 to 2024-01-01...
+2026-01-11 22:38:03 | INFO     | src.event_awareness.event_detector:detect_market_events:25 - Detecting market events from 2024-01-01 to 2024-01-01...
+2026-01-11 22:39:23 | INFO     | src.event_awareness.event_detector:detect_market_events:25 - Detecting market events from 2024-01-01 to 2024-01-01...
+2026-01-11 22:43:06 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.
+2026-01-11 22:43:06 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.
+2026-01-11 22:43:06 | WARNING  | src.leader_screening.multi_factor_screener:screen:107 - No stocks passed the screening.
+2026-01-11 22:43:22 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.
+2026-01-11 22:43:22 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.
+2026-01-11 22:48:05 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.
+2026-01-11 22:48:05 | INFO     | src.leader_screening.ml_screener:_load_or_init_model:31 - No existing model found. Initializing new XGBoost model.

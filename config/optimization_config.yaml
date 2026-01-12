@@ -1,0 +1,149 @@
+# 优化模块配置
+optimization:
+  # 超参数优化配置
+  hyperparameter_optimization:
+    sampler: "tpe"  # tpe, random, cmaes
+    pruner: "median"  # median, halving, none
+    direction: "maximize"  # maximize, minimize
+    n_trials: 100
+    timeout: 3600  # 1小时
+    warm_start: true
+    previous_study_path: "models/optimization/previous_study.pkl"
+    
+    # 搜索空间定义示例
+    search_space_example:
+      learning_rate:
+        type: "float"
+        min: 0.0001
+        max: 0.1
+        log: true
+      n_estimators:
+        type: "int"
+        min: 10
+        max: 200
+      max_depth:
+        type: "int"
+        min: 3
+        max: 15
+      subsample:
+        type: "float"
+        min: 0.5
+        max: 1.0
+  
+  # 特征优化配置
+  feature_optimization:
+    optimization_method: "feature_selection"  # feature_selection, feature_extraction, feature_generation
+    max_iterations: 50
+    scoring_function: "accuracy"  # accuracy, f1, r2, etc.
+    
+    # 特征选择配置
+    feature_selection:
+      selection_methods: ["importance", "rfe", "statistical"]
+      min_features: 5
+      max_features: 50
+      importance_threshold: 0.01
+    
+    # 特征提取配置
+    feature_extraction:
+      methods: ["pca", "kernel_pca", "svd"]
+      min_components: 2
+      max_components: 20
+      explained_variance_threshold: 0.95
+    
+    # 特征生成配置
+    feature_generation:
+      methods: ["polynomial", "interaction", "statistical"]
+      max_interaction_degree: 2
+      max_new_features: 20
+  
+  # 策略优化配置
+  strategy_optimization:
+    optimization_method: "bayesian"  # grid_search, genetic, bayesian
+    performance_metric: "sharpe_ratio"  # sharpe_ratio, total_return, max_drawdown, win_rate, profit_factor
+    max_iterations: 100
+    
+    # 网格搜索配置
+    grid_search:
+      n_points_per_parameter: 10
+      max_grid_points: 1000
+    
+    # 遗传算法配置
+    genetic_algorithm:
+      population_size: 50
+      n_generations: 20
+      crossover_rate: 0.5
+      mutation_rate: 0.2
+      tournament_size: 3
+    
+    # 贝叶斯优化配置
+    bayesian_optimization:
+      acquisition_function: "EI"  # EI, PI, UCB
+      random_state: 42
+      n_initial_points: 10
+  
+  # 在线学习配置
+  online_learning:
+    model_type: "linear"  # linear, random_forest, neural_network
+    problem_type: "regression"  # regression, classification
+    update_frequency: "adaptive"  # immediate, batch, adaptive
+    
+    # 概念漂移检测
+    concept_drift_detection:
+      enabled: true
+      window_size: 100
+      drift_threshold: 0.1
+      detection_method: "distribution"  # distribution, performance, ensemble
+      drift_handling_strategy: "retrain"  # retrain, ensemble, adaptive
+    
+    # 遗忘机制
+    forgetting_mechanism:
+      enabled: true
+      forgetting_rate: 0.01
+      importance_threshold: 0.1
+      age_decay: 0.95
+      forgetting_strategies: ["importance_based", "time_based", "performance_based"]
+    
+    # 模型优化
+    model_optimization:
+      optimization_interval: 1000
+      hyperparameter_tuning: true
+      adaptive_learning_rate: true
+    
+    # 性能监控
+    performance_monitoring:
+      buffer_size: 100
+      performance_metrics: ["accuracy", "precision", "recall", "f1_score"]
+      trend_analysis_window: 20
+
+# 优化结果保存配置
+result_saving:
+  save_path: "results/optimization/"
+  formats: ["pickle", "json", "csv"]
+  include_charts: true
+  chart_format: "png"
+  
+  # 定期保存
+  periodic_saving:
+    enabled: true
+    interval_hours: 24
+    max_saved_results: 100
+
+# 并行优化配置
+parallel_optimization:
+  enabled: true
+  n_jobs: -1  # 使用所有CPU核心
+  backend: "multiprocessing"  # multiprocessing, threading, loky
+  timeout_per_job: 300  # 5分钟
+  
+  # 分布式优化
+  distributed:
+    enabled: false
+    redis_url: "redis://localhost:6379"
+    n_workers: 4
+
+# 资源限制
+resource_limits:
+  max_memory_gb: 8
+  max_cpu_percent: 80
+  max_runtime_hours: 24
+  checkpoint_interval_minutes: 30

@@ -1,0 +1,82 @@
+# 走势预测模块配置
+
+# 预测参数
+prediction:
+  forecast_days: 5
+  confidence_threshold: 0.7
+  target_type: "return"  # return, direction, volatility
+  task_type: "regression"  # regression, classification
+
+# 特征工程
+features:
+  sequence_length: 20
+  correlation_threshold: 0.95
+  feature_selection:
+    method: "importance"  # importance, correlation, variance
+    top_k: 50
+  
+  technical_indicators:
+    enabled: true
+    indicators: ["sma", "ema", "macd", "rsi", "bollinger", "atr", "obv"]
+    periods: [5, 10, 20, 60]
+  
+  price_volume:
+    enabled: true
+    return_periods: [1, 5, 10, 20]
+    volume_periods: [5, 20]
+  
+  market_features:
+    enabled: true
+    benchmark_index: "000300.SH"  # 沪深300
+    include_beta: true
+    
+  sector_features:
+    enabled: true
+    relative_strength: true
+
+# LSTM模型配置
+lstm:
+  sequence_length: 20
+  lstm_units: [64, 32]
+  dropout_rate: 0.2
+  recurrent_dropout: 0.2
+  dense_units: [32, 16]
+  learning_rate: 0.001
+  epochs: 100
+  batch_size: 32
+
+# XGBoost模型配置
+xgboost:
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+  random_state: 42
+  n_jobs: -1
+
+# 集成模型配置
+ensemble:
+  models: ["xgboost", "lstm"]
+  weights: [0.6, 0.4]
+  voting: "soft"  # hard, soft
+
+# 训练配置
+training:
+  validation_split: 0.2
+  early_stopping_patience: 10
+  min_samples_per_stock: 100
+  
+# 数据配置
+data:
+  lookback_days: 250
+  min_trading_days: 60
+  feature_lag: 1
+  
+# 评估配置
+evaluation:
+  metrics: ["mae", "mse", "r2", "direction_accuracy"]
+  rolling_window: 60
+  confidence_interval: 0.95

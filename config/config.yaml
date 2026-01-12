@@ -1,0 +1,40 @@
+project:
+  name: "ai_stock_leader_engine"
+  version: "0.1.0"
+  debug: false
+  random_seed: 42
+
+data:
+  source: "tushare"  # tushare, baostock, jqdata
+  tushare_token: "YOUR_TUSHARE_TOKEN_HERE"
+  start_date: "2020-01-01"
+  data_dir: "data"
+  cache_dir: "data/cache"
+  save_format: "parquet" # csv, parquet
+
+model:
+  type: "lstm" # lstm, xgboost, transformer
+  lstm:
+    input_size: 5
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+    learning_rate: 0.001
+    batch_size: 64
+    epochs: 100
+  xgboost:
+    n_estimators: 100
+    max_depth: 5
+    learning_rate: 0.1
+    objective: "binary:logistic"
+
+strategy:
+  leader_screening:
+    top_n: 10
+    min_market_cap: 5000000000 # 50亿
+    min_volume: 10000000
+    sector_momentum_window: 20
+  risk_management:
+    stop_loss_pct: 0.05
+    max_drawdown_pct: 0.10
+    position_size_limit: 0.2
